@@ -296,8 +296,8 @@ export const SITE_SPANISH_TRANSLATION_OVERRIDES: Readonly<
     'Un punto de venta para barras que sigue vendiendo sin internet y sincroniza cuando vuelve la conexión, con turnos de caja y reportes Z.',
   'Real-time sales and door scans pushed over WebSockets from a Go backend to the Angular dashboard and the React Native app.':
     'Ventas y escaneos en tiempo real, enviados por WebSockets desde un backend en Go al panel en Angular y a la app en React Native.',
-  'An MCP server so producers can ask Claude about their sales, stock and events, plus the task board my AI agents read and update: 1,178 tasks shipped through it.':
-    'Un servidor MCP para que las productoras le pregunten a Claude por sus ventas, stock y eventos, y el tablero de tareas que leen y actualizan mis agentes de IA: 1.178 tareas terminadas ahí.',
+  'An MCP server so producers can ask Claude about their sales, stock and events, plus the task board my AI agents read and update: more than 1,100 tasks shipped through it.':
+    'Un servidor MCP para que las productoras le pregunten a Claude por sus ventas, stock y eventos, y el tablero de tareas que leen y actualizan mis agentes de IA: más de 1.100 tareas terminadas ahí.',
   'Branded producer and artist sites on their own custom domains.':
     'Sitios de productoras y artistas con su identidad, en sus propios dominios.',
   'I own product, UX, architecture, backend and every production release.':

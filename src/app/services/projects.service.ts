@@ -83,7 +83,7 @@ export class ProjectsService {
         "Electronic invoicing to ARCA, Argentina's tax agency, for every sale.",
         'A point of sale for bars that keeps selling without internet and syncs when the connection returns, with cash sessions and Z reports.',
         'Real-time sales and door scans pushed over WebSockets from a Go backend to the Angular dashboard and the React Native app.',
-        'An MCP server so producers can ask Claude about their sales, stock and events, plus the task board my AI agents read and update: 1,178 tasks shipped through it.',
+        'An MCP server so producers can ask Claude about their sales, stock and events, plus the task board my AI agents read and update: more than 1,100 tasks shipped through it.',
         'Branded producer and artist sites on their own custom domains.',
         'I own product, UX, architecture, backend and every production release.',
       ],
