@@ -128,6 +128,24 @@
               <p class="mt-4 max-w-3xl text-base leading-7 text-slate-300">
                 {{ project.description | translate }}
               </p>
+              @if (project.metrics?.length) {
+                <dl
+                  class="project-metrics mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4"
+                  data-testid="project-metrics">
+                  @for (metric of project.metrics; track metric.label) {
+                    <div
+                      class="rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.05] px-4 py-3">
+                      <dt
+                        class="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                        {{ metric.label | translate }}
+                      </dt>
+                      <dd class="mt-1 text-2xl font-bold tracking-tight text-white">
+                        {{ metric.value }}
+                      </dd>
+                    </div>
+                  }
+                </dl>
+              }
               @if (project.platformNote) {
                 <p
                   class="mt-4 inline-flex rounded-xl border border-cyan-300/20 bg-cyan-300/[0.06] px-4 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-cyan-200">
@@ -149,6 +167,23 @@
               </ul>
             }
           </div>
+
+          @if (project.video) {
+            <div class="mt-6 border-t border-white/10 pt-6">
+              <p
+                class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-cyan-200">
+                {{ project.video.label | translate }}
+              </p>
+              <video
+                class="project-video mt-4 aspect-video w-full rounded-[1.35rem] border border-white/10 bg-slate-950"
+                [src]="project.video.src"
+                [poster]="project.video.poster"
+                controls
+                playsinline
+                preload="none"
+                data-testid="project-video"></video>
+            </div>
+          }
 
           <div class="mt-6 border-t border-white/10 pt-6">
             <ng-container

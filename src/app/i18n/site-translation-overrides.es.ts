@@ -282,4 +282,25 @@ export const SITE_SPANISH_TRANSLATION_OVERRIDES: Readonly<
     "Construí un servidor MCP que conecta EventLoop con Claude y un tablero de tareas que los agentes de IA leen y actualizan mientras trabajan en el producto.",
   "Built NestJS backend services and REST endpoints alongside the Angular application.":
     "Desarrollé servicios backend y endpoints REST en NestJS junto a la aplicación Angular.",
+  'I founded EventLoop and built it end to end: an event platform where producers sell tickets, run the door and the bar, and get paid straight into their own Mercado Pago account. It runs in production with producers in 5 cities.':
+    'Fundé EventLoop y lo construí de punta a punta: una plataforma donde las productoras venden entradas, manejan la puerta y la barra, y cobran directo en su propia cuenta de Mercado Pago. Está en producción con productoras de 5 ciudades.',
+  'cities in production': 'ciudades en producción',
+  'tickets sold': 'entradas vendidas',
+  'scanned at the door': 'escaneadas en la puerta',
+  'processed in sales': 'procesados en ventas',
+  "Split payments with Mercado Pago, the Stripe Connect model: each producer connects their own account via OAuth and EventLoop's fee is taken as a marketplace fee in the same payment. Webhooks confirm every payment, idempotently, before a ticket is issued.":
+    'Pagos divididos con Mercado Pago, el modelo de Stripe Connect: cada productora conecta su propia cuenta por OAuth y la comisión de EventLoop se cobra como marketplace fee en el mismo pago. Los webhooks confirman cada pago, de forma idempotente, antes de emitir la entrada.',
+  "Electronic invoicing to ARCA, Argentina's tax agency, for every sale.":
+    'Facturación electrónica a ARCA en cada venta.',
+  'A point of sale for bars that keeps selling without internet and syncs when the connection returns, with cash sessions and Z reports.':
+    'Un punto de venta para barras que sigue vendiendo sin internet y sincroniza cuando vuelve la conexión, con turnos de caja y reportes Z.',
+  'Real-time sales and door scans pushed over WebSockets from a Go backend to the Angular dashboard and the React Native app.':
+    'Ventas y escaneos en tiempo real, enviados por WebSockets desde un backend en Go al panel en Angular y a la app en React Native.',
+  'An MCP server so producers can ask Claude about their sales, stock and events, plus the task board my AI agents read and update: 1,178 tasks shipped through it.':
+    'Un servidor MCP para que las productoras le pregunten a Claude por sus ventas, stock y eventos, y el tablero de tareas que leen y actualizan mis agentes de IA: 1.178 tareas terminadas ahí.',
+  'Branded producer and artist sites on their own custom domains.':
+    'Sitios de productoras y artistas con su identidad, en sus propios dominios.',
+  'I own product, UX, architecture, backend and every production release.':
+    'Soy responsable del producto, la UX, la arquitectura, el backend y cada lanzamiento a producción.',
+  'EventLoop in 70 seconds': 'EventLoop en 70 segundos',
 };

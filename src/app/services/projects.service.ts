@@ -20,6 +20,19 @@ export interface Project {
   imageLabels?: string[];
   platformNote?: string;
   producerSetupUrl?: string;
+  metrics?: ProjectMetric[];
+  video?: ProjectVideo;
+}
+
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+  label: string;
 }
 
 interface BackendGalleryItem {
@@ -58,14 +71,32 @@ export class ProjectsService {
       title: 'EventLoop',
       role: 'Founder & Tech Lead',
       description:
-        'I founded and lead EventLoop, a platform that connects the event lifecycle: producer and venue setup, branded profiles, event discovery and ticketing, team and access management, on-site sales, inventory, and post-event reporting.',
-      outcomes: [
-        'Own product strategy, UX, architecture, backend systems and production releases.',
-        'Built producer onboarding and branded profiles that connect events, artists, teams and custom domains.',
-        'Connected ticketing, access control, point of sale, expenses and reporting around each event.',
-        'Serve attendees, producers, venues and artists through one platform and its public websites.',
+        'I founded EventLoop and built it end to end: an event platform where producers sell tickets, run the door and the bar, and get paid straight into their own Mercado Pago account. It runs in production with producers in 5 cities.',
+      metrics: [
+        { value: '5', label: 'cities in production' },
+        { value: '~10k', label: 'tickets sold' },
+        { value: '80%', label: 'scanned at the door' },
+        { value: '~USD 90k', label: 'processed in sales' },
       ],
-      tech: ['Angular 22', 'Go', 'Node.js', 'PostgreSQL'],
+      outcomes: [
+        "Split payments with Mercado Pago, the Stripe Connect model: each producer connects their own account via OAuth and EventLoop's fee is taken as a marketplace fee in the same payment. Webhooks confirm every payment, idempotently, before a ticket is issued.",
+        "Electronic invoicing to ARCA, Argentina's tax agency, for every sale.",
+        'A point of sale for bars that keeps selling without internet and syncs when the connection returns, with cash sessions and Z reports.',
+        'Real-time sales and door scans pushed over WebSockets from a Go backend to the Angular dashboard and the React Native app.',
+        'An MCP server so producers can ask Claude about their sales, stock and events, plus the task board my AI agents read and update: 1,178 tasks shipped through it.',
+        'Branded producer and artist sites on their own custom domains.',
+        'I own product, UX, architecture, backend and every production release.',
+      ],
+      tech: [
+        'Angular 22',
+        'React Native',
+        'Go',
+        'Node.js',
+        'PostgreSQL',
+        'WebSockets',
+        'Mercado Pago',
+        'MCP',
+      ],
       link: 'https://eventloop.ar',
       images: [
         '../../../assets/images/eventloop-home-current.webp',
