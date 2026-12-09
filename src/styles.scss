@@ -340,6 +340,42 @@ app-root {
   transition-delay: 180ms;
 }
 
+/* Children of a revealed block arrive one after another. */
+.reveal-section .reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-visible .reveal-stagger > *,
+.reveal-stagger.reveal-visible > * {
+  opacity: 1;
+  transform: none;
+}
+@for $i from 1 through 10 {
+  .reveal-visible .reveal-stagger > :nth-child(#{$i}) {
+    transition-delay: #{120 + ($i - 1) * 70}ms;
+  }
+}
+
+.hero-enter {
+  animation: hero-enter 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-enter-delay {
+  animation-delay: 150ms;
+}
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes portfolio-drift {
   from {
     transform: translate3d(0, -2%, 0) scale(0.96);
@@ -382,8 +418,11 @@ app-root {
     transition-duration: 0.01ms !important;
   }
 
-  .reveal-section {
+  .reveal-section,
+  .reveal-stagger > *,
+  .hero-enter {
     opacity: 1;
     transform: none;
+    animation: none;
   }
 }

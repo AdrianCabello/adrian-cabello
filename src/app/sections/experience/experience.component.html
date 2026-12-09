@@ -3,7 +3,7 @@
   class="scroll-mt-24 px-4 py-12 sm:px-6 lg:py-20"
   data-testid="experience-section">
   <div class="mx-auto max-w-7xl">
-    <div class="mb-10 max-w-3xl">
+    <div class="mb-10 max-w-3xl" appReveal>
       <p class="portfolio-section-label">{{ 'Experience' | translate }}</p>
       <h2 class="portfolio-section-title">
         {{
@@ -26,6 +26,7 @@
         let i = $index
       ) {
         <article
+          appReveal
           class="group relative pb-8 last:pb-0"
           data-testid="experience-item">
           <span

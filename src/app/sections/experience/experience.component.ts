@@ -1,10 +1,11 @@
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 
 @Component({
   selector: 'app-experience',
-  imports: [CommonModule, TranslatePipe],
+  imports: [CommonModule, TranslatePipe, RevealDirective],
   templateUrl: './experience.component.html',
   standalone: true,
 })
