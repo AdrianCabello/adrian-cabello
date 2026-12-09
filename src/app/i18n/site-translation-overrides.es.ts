@@ -303,4 +303,24 @@ export const SITE_SPANISH_TRANSLATION_OVERRIDES: Readonly<
   'I own product, UX, architecture, backend and every production release.':
     'Soy responsable del producto, la UX, la arquitectura, el backend y cada lanzamiento a producción.',
   'EventLoop in 70 seconds': 'EventLoop en 70 segundos',
+  'Access control landing':
+    'Landing de control de acceso',
+  'Public event page and ticket selection':
+    'Página pública del evento y elección de entradas',
+  'Live event dashboard · Test event':
+    'Panel del evento en vivo · Evento de prueba',
+  'Real-time door check-ins':
+    'Ingresos en la puerta en tiempo real',
+  'Mercado Pago connection and fees':
+    'Conexión con Mercado Pago y comisiones',
+  'Ticket pricing: service charge or QR packs':
+    'Cobro de entradas: cargo de servicio o packs de QR',
+  'Bar point of sale':
+    'Punto de venta de barra',
+  'Cash payment and change':
+    'Cobro en efectivo y vuelto',
+  'Z report at cash close':
+    'Reporte Z al cerrar la caja',
+  'Task board my AI agents work from':
+    'Tablero de tareas que usan mis agentes de IA',
 };
