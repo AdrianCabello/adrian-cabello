@@ -258,7 +258,16 @@ app-root {
   border-color: rgba(103, 232, 249, 0.22);
 }
 
+.portfolio-stat-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Values sit at the bottom of equal-height cards, so they line up
+   even when a label wraps to more lines. */
 .portfolio-stat-card dt {
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
   color: #64748b;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.68rem;
@@ -267,7 +276,7 @@ app-root {
 }
 
 .portfolio-stat-card dd {
-  margin-top: 0.35rem;
+  margin-top: auto;
   color: #f8fafc;
   font-size: 1rem;
   font-weight: 700;

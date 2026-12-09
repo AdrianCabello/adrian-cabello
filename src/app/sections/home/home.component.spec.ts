@@ -36,7 +36,7 @@ describe('HomeComponent', () => {
     expect(element.textContent).toContain('Senior Full-Stack Engineer');
     expect(element.textContent).toContain('Angular 22');
     expect(element.textContent).toContain('Signals / RxJS');
-    expect(element.textContent).toContain('Since 2023');
+    expect(element.textContent).toContain('AI experience');
     expect(element.textContent).not.toContain('Go + Node');
     expect(element.textContent).not.toContain('Golang/Node');
   });

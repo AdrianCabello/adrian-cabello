@@ -323,4 +323,11 @@ export const SITE_SPANISH_TRANSLATION_OVERRIDES: Readonly<
     'Reporte Z al cerrar la caja',
   'Task board my AI agents work from':
     'Tablero de tareas que usan mis agentes de IA',
+  'Project development experience': 'Experiencia en desarrollo de proyectos',
+  '9 years': '9 años',
+  'Full stack': 'Full stack',
+  '4+ years': '4+ años',
+  'Projects delivered': 'Proyectos realizados',
+  'AI experience': 'Experiencia con IA',
+  '3 years': '3 años',
 };
