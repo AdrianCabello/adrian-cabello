@@ -35,7 +35,7 @@
       </div>
       <div
         #galleryTrack
-        class="project-gallery-track"
+        class="project-gallery-track reveal-stagger"
         [attr.data-testid]="
           project.featured ? 'eventloop-ecosystem-gallery' : 'project-gallery'
         "
@@ -84,7 +84,7 @@
         }
       </div>
     </ng-template>
-    <div class="mb-10 max-w-3xl">
+    <div class="mb-10 max-w-3xl" appReveal>
       <p class="portfolio-section-label">{{ 'Selected work' | translate }}</p>
       <h2 class="portfolio-section-title">
         {{ 'Products where I owned more than the interface.' | translate }}
@@ -100,6 +100,7 @@
     <div class="grid gap-6">
       @for (project of projects(); track project.id ?? project.title) {
         <article
+          appReveal
           class="project-card min-w-0 rounded-[2rem] border border-white/10 bg-slate-900/65 p-4 shadow-2xl shadow-black/15 backdrop-blur-xl sm:p-6 lg:p-8"
           [class.project-card--featured]="project.featured"
           [attr.data-testid]="
@@ -128,6 +129,24 @@
               <p class="mt-4 max-w-3xl text-base leading-7 text-slate-300">
                 {{ project.description | translate }}
               </p>
+              @if (project.metrics?.length) {
+                <dl
+                  class="project-metrics reveal-stagger mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4"
+                  data-testid="project-metrics">
+                  @for (metric of project.metrics; track metric.label) {
+                    <div
+                      class="rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.05] px-4 py-3">
+                      <dt
+                        class="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                        {{ metric.label | translate }}
+                      </dt>
+                      <dd class="mt-1 text-2xl font-bold tracking-tight text-white">
+                        {{ metric.value }}
+                      </dd>
+                    </div>
+                  }
+                </dl>
+              }
               @if (project.platformNote) {
                 <p
                   class="mt-4 inline-flex rounded-xl border border-cyan-300/20 bg-cyan-300/[0.06] px-4 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-cyan-200">
@@ -137,7 +156,7 @@
             </div>
             @if (project.outcomes?.length) {
               <ul
-                class="grid content-start gap-3 border-t border-white/10 pt-5 text-sm leading-6 text-slate-300 lg:border-l lg:border-t-0 lg:py-1 lg:pl-8">
+                class="reveal-stagger grid content-start gap-3 border-t border-white/10 pt-5 text-sm leading-6 text-slate-300 lg:border-l lg:border-t-0 lg:py-1 lg:pl-8">
                 @for (outcome of project.outcomes; track outcome) {
                   <li class="flex gap-3">
                     <span
@@ -149,6 +168,23 @@
               </ul>
             }
           </div>
+
+          @if (project.video) {
+            <div class="mt-6 border-t border-white/10 pt-6">
+              <p
+                class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-cyan-200">
+                {{ project.video.label | translate }}
+              </p>
+              <video
+                class="project-video mt-4 aspect-video w-full rounded-[1.35rem] border border-white/10 bg-slate-950"
+                [src]="project.video.src"
+                [poster]="project.video.poster"
+                controls
+                playsinline
+                preload="none"
+                data-testid="project-video"></video>
+            </div>
+          }
 
           <div class="mt-6 border-t border-white/10 pt-6">
             <ng-container

@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Project, ProjectsService } from '../../services/projects.service';
@@ -7,7 +8,7 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
   selector: 'app-projects',
   templateUrl: './projects.component.html',
   standalone: true,
-  imports: [CommonModule, TranslatePipe],
+  imports: [CommonModule, TranslatePipe, RevealDirective],
   styleUrl: './projects.component.scss',
 })
 export class ProjectsComponent {

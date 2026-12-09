@@ -1,21 +1,22 @@
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 
 @Component({
   selector: 'app-experience',
-  imports: [CommonModule, TranslatePipe],
+  imports: [CommonModule, TranslatePipe, RevealDirective],
   templateUrl: './experience.component.html',
   standalone: true,
 })
 export class ExperienceComponent {
   readonly experiences = signal([
     {
-      title: 'Senior Frontend Developer',
+      title: 'Senior Full-Stack Developer',
       company: 'CLARA Analytics',
       period: 'Jun 2025 - Sep 2026',
       isOpen: false,
-      description: `Built production Angular features for data-rich and AI-enabled workflows in a cross-functional product environment.`,
+      description: `Built production Angular features for data-rich and AI-enabled workflows, worked with the backend team on Spring Boot endpoints, and led an AI-driven refactor of the application.`,
       projects: [
         {
           name: 'Studies and recruitment',
@@ -45,6 +46,15 @@ export class ExperienceComponent {
           ],
         },
         {
+          name: 'AI-driven refactor',
+          summary: 'Led a refactor of the application using spec-driven development with AI.',
+          responsibilities: [
+            'Migrated legacy code to Signals and reusable components following SOLID principles.',
+            'Used spec-driven development with CLAUDE.md to guide the refactor with Claude Code.',
+            'Designed new UIs with Claude Design and wrote the unit test suite from scratch, plus Playwright end-to-end tests.',
+          ],
+        },
+        {
           name: 'Frontend quality and delivery',
           summary: 'Improved consistency and reliability across a large Angular application.',
           responsibilities: [
@@ -60,7 +70,7 @@ export class ExperienceComponent {
       company: 'EventLoop',
       period: 'Dec 2023 - Present',
       isOpen: false,
-      description: `Founded and lead an end-to-end platform for live events, connecting discovery, ticket sales, payments and access with the tools producers use to run venues, teams, inventory and commerce. I own product direction, UX, architecture and delivery across the public web, operations dashboard, backend and production releases.`,
+      description: `Founded and lead an end-to-end platform for live events, connecting discovery, ticket sales, payments and access with the tools producers use to run venues, teams, inventory and commerce. I own product direction, UX, architecture and delivery across the public web, operations dashboard, backend and production releases. Built outside working hours, it is used by producers in 5 cities: almost 10,000 tickets sold, about USD 90k in sales and 80% of tickets checked in at the door.`,
       projects: [
         {
           name: 'Product, identity and public experiences',
@@ -76,7 +86,8 @@ export class ExperienceComponent {
           summary: 'Connected the attendee purchase journey to the financial and on-site workflows behind every event.',
           responsibilities: [
             'Built ticket setup, checkout, invitations, order and payment views, refunds, and event-level sales reporting.',
-            'Integrated payment and subscription flows with Mercado Pago, including account connection, payment status synchronization and payment history.',
+            'Integrated Mercado Pago split payments, similar to Stripe Connect, so ticket money goes straight to each producer\'s account, plus subscriptions, payment status synchronization and payment history.',
+            'Added per-sale electronic invoicing with ARCA, Argentina\'s tax agency.',
             'Developed role-aware team and access workflows, ticket scanning and live sales updates for event operations.',
           ],
         },
@@ -95,6 +106,7 @@ export class ExperienceComponent {
           responsibilities: [
             'Built and integrated Go services, REST APIs and PostgreSQL models for payments, subscriptions, permissions, artists, domains and operational data.',
             'Connected external services and automation for payments, notifications, email and CRM workflows.',
+            'Built an MCP server that connects EventLoop to Claude, and a task board that AI agents read and update while working on the product.',
             'Designed authorization and organization-level data boundaries so teams can operate across events and locations with appropriate access.',
           ],
         },
@@ -110,7 +122,7 @@ export class ExperienceComponent {
       ],
     },
     {
-      title: 'Senior Frontend Developer',
+      title: 'Senior Full-Stack Developer',
       company: 'Scanntech',
       period: 'May 2024 - January 2025',
       isOpen: false,
@@ -136,7 +148,7 @@ export class ExperienceComponent {
       ],
     },
     {
-      title: 'Senior Frontend Developer / Frontend Lead',
+      title: 'Senior Full-Stack Developer / Frontend Lead',
       company: 'Halo Media · Mercer',
       period: 'Jun 2022 – Apr 2024',
       logoUrl: '../../../../assets/logos/halo.jpeg',
@@ -150,6 +162,7 @@ export class ExperienceComponent {
           responsibilities: [
             'Led the front-end team and built the application from scratch.',
             'Developed a file upload system and integrated real-time AI responses.',
+            'Built NestJS backend services and REST endpoints alongside the Angular application.',
             'Designed AI-assisted workflows for document analysis, answer generation, and user review loops.',
             'Ensured 80%+ unit test coverage for stability.',
             'Tech stack: Angular 17, TypeScript, RxJS, HTML5, CSS3, SASS.',
@@ -221,7 +234,7 @@ export class ExperienceComponent {
       ],
     },
     {
-      title: 'Semi-Sr Frontend Developer',
+      title: 'Frontend Developer',
       company: 'ProKarma',
       period: 'Jun 2019 - Mar 2021',
       logoUrl: '../../../../assets/logos/prokarma.jpeg',

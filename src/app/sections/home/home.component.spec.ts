@@ -30,31 +30,34 @@ describe('HomeComponent', () => {
     ).toContain('9+ years of experience');
   });
 
-  it('should position Adrian as a senior Angular frontend developer', () => {
+  it('should position Adrian as a senior full-stack engineer', () => {
     const element: HTMLElement = fixture.nativeElement;
+    const stats = element.querySelector(
+      '[data-testid="home-proof-points"]'
+    )?.textContent;
 
-    expect(element.textContent).toContain('Senior Frontend Developer');
-    expect(element.textContent).toContain('Angular 22');
-    expect(element.textContent).toContain('Signals / RxJS');
-    expect(element.textContent).toContain('Ionic');
+    expect(element.textContent).toContain('Senior Full-Stack Engineer');
+    expect(stats).toContain('Project development experience');
+    expect(stats).toContain('Full stack');
+    expect(stats).toContain('Projects delivered');
+    expect(stats).toContain('AI experience');
     expect(element.textContent).not.toContain('Go + Node');
     expect(element.textContent).not.toContain('Golang/Node');
   });
 
-  it('should present the Ionic, Angular migration and AI experience', () => {
+  it('should present the AI coding experience and EventLoop metrics', () => {
     const element: HTMLElement = fixture.nativeElement;
     const summary = element.querySelector(
       '[data-testid="home-ai-experience-summary"]'
     )?.textContent;
 
-    expect(summary).toContain('Coca-Cola and Unilever');
-    expect(summary).toContain('migrated a large enterprise Angular application');
+    expect(summary).toContain('coding with AI since early 2023');
+    expect(summary).toContain('almost 10,000 tickets sold');
   });
 
-  it('should show the current Angular major without rewriting the historical migration', () => {
+  it('should not rewrite the historical Angular migration', () => {
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.textContent).toContain('Angular 22');
     expect(element.textContent).not.toContain('migrated to Angular 22');
   });
 });

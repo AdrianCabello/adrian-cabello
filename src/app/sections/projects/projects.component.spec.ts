@@ -34,11 +34,14 @@ describe('ProjectsComponent', () => {
         .querySelector('[data-testid="featured-project-card"]')
         ?.classList.contains('project-card--featured')
     ).toBeTrue();
-    expect(gallery?.querySelectorAll('figure').length).toBe(8);
-    expect(gallery?.textContent).toContain('Current EventLoop home');
-    expect(gallery?.textContent).toContain('Producer setup form');
-    expect(gallery?.textContent).toContain('Operations dashboard · Demo data');
-    expect(gallery?.textContent).toContain('Ticket purchase flow');
+    expect(gallery?.querySelectorAll('figure').length).toBe(11);
+    expect(gallery?.textContent).toContain('Live event dashboard · Test event');
+    expect(gallery?.textContent).toContain('Mercado Pago connection and fees');
+    expect(gallery?.textContent).toContain('Bar point of sale');
+    expect(gallery?.textContent).toContain('Task board my AI agents work from');
+    expect(
+      element.querySelectorAll('[data-testid="project-metrics"] > div').length
+    ).toBe(4);
     expect(gallery?.textContent).not.toContain('Producer website · markama.ar');
     expect(gallery?.textContent).not.toContain('Artist website · adricted.com');
   });

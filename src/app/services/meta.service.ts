@@ -74,15 +74,15 @@ export class MetaService {
         ? 'Guía completa de entrevista Angular Senior | Adrian Cabello'
         : 'Complete Senior Angular Interview Guide | Adrian Cabello'
       : spanish
-        ? 'Adrian Cabello | Desarrollador Frontend Senior y Angular Tech Lead'
-        : 'Adrian Cabello | Senior Frontend Developer & Angular Tech Lead';
+        ? 'Adrian Cabello | Desarrollador Full-Stack Senior · Angular, React, NestJS, Go'
+        : 'Adrian Cabello | Senior Full-Stack Engineer · Angular, React, NestJS, Go';
     const description = isGuide
       ? spanish
         ? 'Teoría, ejemplos y preguntas con respuesta sobre HTML, CSS, JavaScript, TypeScript, Angular, RxJS, arquitectura, testing, seguridad y system design frontend.'
         : 'Theory, examples and answered interview questions on HTML, CSS, JavaScript, TypeScript, Angular, RxJS, architecture, testing, security and frontend system design.'
       : spanish
-        ? 'Desarrollador frontend senior y líder técnico de Angular con más de 9 años creando aplicaciones empresariales, paneles de análisis y experiencias móviles. Especializado en arquitectura frontend, Signals y producto.'
-        : 'Senior Frontend Developer and Angular Tech Lead with 9+ years building enterprise applications, analytics dashboards and mobile experiences. Focused on frontend architecture, Signals and product delivery.';
+        ? 'Desarrollador full-stack senior con más de 9 años creando productos web y mobile con Angular, React, NestJS, Spring Boot y Go. Programo con IA desde 2023 con Claude Code, servidores MCP y flujos con agentes.'
+        : 'Senior Full-Stack Engineer with 9+ years building web and mobile products with Angular, React, NestJS, Spring Boot and Go. Coding with AI since 2023 using Claude Code, MCP servers and agent workflows.';
     const canonicalUrl = `${this.baseUrl}${page.canonicalPath}`;
 
     this.document.documentElement.lang = page.language;
@@ -98,7 +98,7 @@ export class MetaService {
         ? spanish
           ? 'Angular Senior, entrevista Angular, TypeScript, JavaScript, RxJS, Signals, arquitectura frontend, system design'
           : 'Senior Angular, Angular interview, TypeScript, JavaScript, RxJS, Signals, frontend architecture, system design'
-        : 'Senior Frontend Developer, Angular Tech Lead, Angular 22, TypeScript, RxJS, Signals, frontend architecture, performance, accessibility, Ionic',
+        : 'Senior Full-Stack Engineer, Angular, React, React Native, NestJS, Go, TypeScript, Signals, Claude Code, MCP, AI-assisted development',
     });
     this.meta.updateTag({ name: 'author', content: 'Adrian Cabello' });
     this.meta.updateTag({
@@ -200,8 +200,8 @@ export class MetaService {
       url: `${this.baseUrl}/`,
       image: `${this.baseUrl}/assets/images/adrian-profile.webp`,
       jobTitle: spanish
-        ? 'Desarrollador Frontend Senior y Angular Tech Lead'
-        : 'Senior Frontend Developer and Angular Tech Lead',
+        ? 'Desarrollador Full-Stack Senior'
+        : 'Senior Full-Stack Engineer',
       sameAs: [
         'https://www.linkedin.com/in/adrian-cabello-b07290b8/',
         'https://github.com/adriancabello',

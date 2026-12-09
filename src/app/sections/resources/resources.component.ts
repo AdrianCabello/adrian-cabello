@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { DOCUMENT } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -7,7 +8,7 @@ import { LanguageService } from '../../i18n/language.service';
 @Component({
   selector: 'app-resources',
   standalone: true,
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, RevealDirective],
   templateUrl: './resources.component.html',
 })
 export class ResourcesComponent {

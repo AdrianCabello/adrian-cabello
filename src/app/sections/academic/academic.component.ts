@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { Component, computed, signal } from '@angular/core';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { CommonModule } from '@angular/common';
@@ -8,7 +9,7 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
 @Component({
   selector: 'app-academic',
   standalone: true,
-  imports: [CommonModule, ButtonModule, TagModule, TranslatePipe],
+  imports: [CommonModule, ButtonModule, TagModule, TranslatePipe, RevealDirective],
   templateUrl: './academic.component.html',
 
   animations: [
