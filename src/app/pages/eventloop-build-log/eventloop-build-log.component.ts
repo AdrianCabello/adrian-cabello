@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
 import { LanguageService } from '../../i18n/language.service';
 import { GlyphFieldComponent } from '../../shared/components/glyph-field/glyph-field.component';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
@@ -47,22 +46,6 @@ export class EventloopBuildLogComponent {
     this.lang() === 'es' ? '/eventloop' : '/es/eventloop'
   );
 
-  constructor() {
-    const title = inject(Title);
-    const meta = inject(Meta);
-    const es = this.lang() === 'es';
-    title.setTitle(
-      es
-        ? 'Todo lo que construí en EventLoop · Adrian Cabello'
-        : 'Everything I built in EventLoop · Adrian Cabello'
-    );
-    meta.updateTag({
-      name: 'description',
-      content: es
-        ? `${this.total} funciones que diseñé y construí en EventLoop, con imagen y detalle técnico.`
-        : `${this.total} features I designed and built in EventLoop, with screenshots and technical detail.`,
-    });
-  }
 
   protected t(text: LocalizedText): string {
     return text[this.lang()];

@@ -3,7 +3,7 @@ import { Inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { AppLanguage } from '../i18n/language.service';
 
-type PublicPageKind = 'home' | 'guide';
+type PublicPageKind = 'home' | 'guide' | 'buildLog';
 
 interface PublicPage {
   readonly language: AppLanguage;
@@ -56,6 +56,20 @@ export class MetaService {
         canonicalPath: '/en/angular-senior',
       };
     }
+    if (path === '/eventloop' || path === '/en/eventloop') {
+      return {
+        language: 'en',
+        kind: 'buildLog',
+        canonicalPath: '/en/eventloop',
+      };
+    }
+    if (path === '/es/eventloop') {
+      return {
+        language: 'es',
+        kind: 'buildLog',
+        canonicalPath: '/es/eventloop',
+      };
+    }
     if (path === '/es/angular-senior') {
       return {
         language: 'es',
@@ -69,20 +83,29 @@ export class MetaService {
   private updatePublicPage(page: PublicPage): void {
     const spanish = page.language === 'es';
     const isGuide = page.kind === 'guide';
-    const title = isGuide
+    const isBuildLog = page.kind === 'buildLog';
+    const title = isBuildLog
       ? spanish
-        ? 'Guía completa de entrevista Angular Senior | Adrian Cabello'
-        : 'Complete Senior Angular Interview Guide | Adrian Cabello'
-      : spanish
-        ? 'Adrian Cabello | Desarrollador Full-Stack Senior · Angular, React, NestJS, Go'
-        : 'Adrian Cabello | Senior Full-Stack Engineer · Angular, React, NestJS, Go';
-    const description = isGuide
+        ? 'Todo lo que construí en EventLoop | Adrian Cabello'
+        : 'Everything I built in EventLoop | Adrian Cabello'
+      : isGuide
+        ? spanish
+          ? 'Guía completa de entrevista Angular Senior | Adrian Cabello'
+          : 'Complete Senior Angular Interview Guide | Adrian Cabello'
+        : spanish
+          ? 'Adrian Cabello | Desarrollador Full-Stack Senior · Angular, React, NestJS, Go'
+          : 'Adrian Cabello | Senior Full-Stack Engineer · Angular, React, NestJS, Go';
+    const description = isBuildLog
       ? spanish
-        ? 'Teoría, ejemplos y preguntas con respuesta sobre HTML, CSS, JavaScript, TypeScript, Angular, RxJS, arquitectura, testing, seguridad y system design frontend.'
-        : 'Theory, examples and answered interview questions on HTML, CSS, JavaScript, TypeScript, Angular, RxJS, architecture, testing, security and frontend system design.'
-      : spanish
-        ? 'Desarrollador full-stack senior con más de 9 años creando productos web y mobile con Angular, React, NestJS, Spring Boot y Go. Programo con IA desde 2023 con Claude Code, servidores MCP y flujos con agentes.'
-        : 'Senior Full-Stack Engineer with 9+ years building web and mobile products with Angular, React, NestJS, Spring Boot and Go. Coding with AI since 2023 using Claude Code, MCP servers and agent workflows.';
+        ? '36 funciones que diseñé y construí en EventLoop, en producción: pagos con Mercado Pago, facturación ARCA, caja offline, tiendas, envíos, MCP e IA. Con imagen y detalle técnico.'
+        : '36 features I designed and built in EventLoop, running in production: Mercado Pago payments, ARCA e-invoicing, offline POS, online stores, shipping, MCP and AI. With screenshots and technical detail.'
+      : isGuide
+        ? spanish
+          ? 'Teoría, ejemplos y preguntas con respuesta sobre HTML, CSS, JavaScript, TypeScript, Angular, RxJS, arquitectura, testing, seguridad y system design frontend.'
+          : 'Theory, examples and answered interview questions on HTML, CSS, JavaScript, TypeScript, Angular, RxJS, architecture, testing, security and frontend system design.'
+        : spanish
+          ? 'Desarrollador full-stack senior con más de 9 años creando productos web y mobile con Angular, React, NestJS, Spring Boot y Go. Programo con IA desde 2023 con Claude Code, servidores MCP y flujos con agentes.'
+          : 'Senior Full-Stack Engineer with 9+ years building web and mobile products with Angular, React, NestJS, Spring Boot and Go. Coding with AI since 2023 using Claude Code, MCP servers and agent workflows.';
     const canonicalUrl = `${this.baseUrl}${page.canonicalPath}`;
 
     this.document.documentElement.lang = page.language;
@@ -159,13 +182,18 @@ export class MetaService {
 
   private updateAlternateLinks(kind: PublicPageKind): void {
     this.removeAlternateLinks();
-    const suffix = kind === 'guide' ? '/angular-senior' : '';
+    const suffix =
+      kind === 'guide'
+        ? '/angular-senior'
+        : kind === 'buildLog'
+          ? '/eventloop'
+          : '';
     const alternatives = [
       { language: 'en', href: `${this.baseUrl}/en${suffix}` },
       { language: 'es', href: `${this.baseUrl}/es${suffix}` },
       {
         language: 'x-default',
-        href: `${this.baseUrl}${kind === 'guide' ? '/angular-senior' : '/'}`,
+        href: `${this.baseUrl}${suffix || '/'}`,
       },
     ];
 
@@ -240,8 +268,8 @@ export class MetaService {
           mainEntityOfPage: canonicalUrl,
           inLanguage: page.language,
           image: this.imageUrl,
-          datePublished: '2026-09-02',
-          dateModified: '2026-09-02',
+          datePublished: page.kind === 'buildLog' ? '2026-12-09' : '2026-09-02',
+          dateModified: page.kind === 'buildLog' ? '2026-12-09' : '2026-09-02',
           author: { '@id': `${this.baseUrl}/#person` },
         },
         {
@@ -257,7 +285,12 @@ export class MetaService {
             {
               '@type': 'ListItem',
               position: 2,
-              name: spanish ? 'Guía Angular Senior' : 'Senior Angular Guide',
+              name:
+                page.kind === 'buildLog'
+                  ? 'EventLoop'
+                  : spanish
+                    ? 'Guía Angular Senior'
+                    : 'Senior Angular Guide',
               item: canonicalUrl,
             },
           ],
