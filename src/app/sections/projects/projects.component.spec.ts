@@ -42,10 +42,10 @@ describe('ProjectsComponent', () => {
         .querySelector('[data-testid="featured-project-card"]')
         ?.classList.contains('project-card--featured')
     ).toBeTrue();
-    expect(gallery?.querySelectorAll('figure').length).toBe(12);
+    expect(gallery?.querySelectorAll('figure').length).toBe(10);
     expect(gallery?.textContent).toContain('Live event dashboard · Test event');
     expect(gallery?.textContent).toContain('Mercado Pago connection and fees');
-    expect(gallery?.textContent).toContain('Bar point of sale');
+    expect(gallery?.textContent).toContain('Cash register shift at close');
     expect(gallery?.textContent).toContain('Task board my AI agents work from');
     expect(
       element.querySelectorAll('[data-testid="project-metrics"] > div').length

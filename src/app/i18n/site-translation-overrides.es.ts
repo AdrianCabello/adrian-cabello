@@ -305,6 +305,7 @@ export const SITE_SPANISH_TRANSLATION_OVERRIDES: Readonly<
   'EventLoop in 70 seconds': 'EventLoop en 70 segundos',
   'EventLoop home: sell, run and close your event':
     'Home de EventLoop: vendé, operá y cerrá tu evento',
+  'Cash register shift at close': 'Cierre de turno de caja',
   'Access control landing':
     'Landing de control de acceso',
   'Public event page and ticket selection':
