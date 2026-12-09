@@ -22,6 +22,14 @@ describe('ProjectsComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('links the EventLoop card to the full build log', () => {
+    const link = (fixture.nativeElement as HTMLElement).querySelector(
+      '[data-testid="featured-project-build-log-link"]'
+    );
+    expect(link?.getAttribute('href')).toBe('/eventloop');
+    expect(link?.textContent).toContain('See all 36 features I built');
+  });
+
   it('should present EventLoop as the flagship ecosystem', () => {
     const element = fixture.nativeElement as HTMLElement;
     const gallery = element.querySelector(
