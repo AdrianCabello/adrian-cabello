@@ -47,6 +47,14 @@ export class ProjectsComponent {
     }
   }
 
+  protected hostname(url: string): string {
+    try {
+      return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+      return url;
+    }
+  }
+
   protected imageSrcSet(image: string): string | null {
     if (!image.includes('assets/images/') || !image.endsWith('.webp')) {
       return null;
