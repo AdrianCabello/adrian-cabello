@@ -23,6 +23,27 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'en/eventloop',
+    loadChildren: () =>
+      import('./pages/eventloop-build-log/eventloop-build-log.routes').then(
+        m => m.englishBuildLogRoutes
+      ),
+  },
+  {
+    path: 'es/eventloop',
+    loadChildren: () =>
+      import('./pages/eventloop-build-log/eventloop-build-log.routes').then(
+        m => m.spanishBuildLogRoutes
+      ),
+  },
+  {
+    path: 'eventloop',
+    loadChildren: () =>
+      import('./pages/eventloop-build-log/eventloop-build-log.routes').then(
+        m => m.englishBuildLogRoutes
+      ),
+  },
+  {
     path: 'en',
     loadChildren: () =>
       import('./pages/public-site/public-site.routes').then(

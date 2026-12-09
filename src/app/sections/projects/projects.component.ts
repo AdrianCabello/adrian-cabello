@@ -1,8 +1,9 @@
 import { RevealDirective } from '../../shared/directives/reveal.directive';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Project, ProjectsService } from '../../services/projects.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
+import { LanguageService } from '../../i18n/language.service';
 
 @Component({
   selector: 'app-projects',
@@ -16,6 +17,10 @@ export class ProjectsComponent {
   protected projects = this.projectsService.getProjects();
   protected activeProject = signal<Project | null>(null);
   protected activeImageIndex = signal(0);
+  private language = inject(LanguageService).language;
+  protected buildLogLink = computed(() =>
+    this.language() === 'es' ? '/es/eventloop' : '/eventloop'
+  );
 
   protected openImage(
     project: Project,

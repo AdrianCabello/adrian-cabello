@@ -1,0 +1,105 @@
+<div class="portfolio-bg fixed inset-0 -z-20 overflow-hidden" aria-hidden="true">
+  <app-glyph-field class="portfolio-glyphs absolute inset-0"></app-glyph-field>
+  <div class="portfolio-orb portfolio-orb-primary"></div>
+  <div class="portfolio-orb portfolio-orb-secondary"></div>
+</div>
+
+<header
+  class="fixed left-0 right-0 top-0 z-40 border-b border-white/10 bg-[#07101f]/80 backdrop-blur-xl"
+  data-testid="build-log-header">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+    <a [href]="homeLink() + '#projects'" class="build-log-back" data-testid="build-log-back-link">
+      <i class="pi pi-arrow-left text-xs" aria-hidden="true"></i>
+      <span>{{ lang() === 'es' ? 'Volver al portfolio' : 'Back to portfolio' }}</span>
+    </a>
+    <a [href]="otherLanguageLink()" class="build-log-lang" data-testid="build-log-language-link"
+       [attr.hreflang]="lang() === 'es' ? 'en' : 'es'">
+      {{ lang() === 'es' ? 'English' : 'Español' }}
+    </a>
+  </div>
+</header>
+
+<main class="min-h-screen pt-16 text-slate-100" data-testid="build-log-main">
+  <section class="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 sm:pt-20">
+    <p class="portfolio-section-label">EventLoop · {{ lang() === 'es' ? 'registro de lo construido' : 'build log' }}</p>
+    <h1 class="mt-3 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl" data-testid="build-log-title">
+      @if (lang() === 'es') {
+        Todo lo que construí en <span class="portfolio-gradient-text">EventLoop</span>
+      } @else {
+        Everything I built in <span class="portfolio-gradient-text">EventLoop</span>
+      }
+    </h1>
+    <p class="portfolio-section-copy mt-5 max-w-3xl">
+      @if (lang() === 'es') {
+        {{ total }} funciones que llegaron a producción entre julio y diciembre de 2026, tomadas de las novedades públicas del producto. Cada tarjeta dice qué resuelve para la productora o el comercio y cómo está hecha por dentro. Stack: Go, PostgreSQL, Angular, React Native, Electron, Mercado Pago, ARCA y MCP.
+      } @else {
+        {{ total }} features shipped to production between July and December 2026, taken from the product’s public release notes. Each card says what it solves for producers and merchants, and how it is built under the hood. Stack: Go, PostgreSQL, Angular, React Native, Electron, Mercado Pago, ARCA and MCP.
+      }
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-2" role="group"
+         [attr.aria-label]="lang() === 'es' ? 'Filtrar por área' : 'Filter by area'"
+         data-testid="build-log-filters">
+      <button type="button" class="build-log-chip" [class.is-active]="selectedArea() === 'all'"
+              [attr.aria-pressed]="selectedArea() === 'all'" (click)="select('all')">
+        {{ lang() === 'es' ? 'Todo' : 'All' }} <span class="build-log-chip-count">{{ total }}</span>
+      </button>
+      @for (area of areas; track area.id) {
+        <button type="button" class="build-log-chip" [class.is-active]="selectedArea() === area.id"
+                [attr.aria-pressed]="selectedArea() === area.id" (click)="select(area.id)">
+          {{ t(area.label) }} <span class="build-log-chip-count">{{ count(area.id) }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  @for (group of groups(); track group.area.id) {
+    <section class="mx-auto max-w-7xl px-4 pb-14 sm:px-6" [attr.aria-labelledby]="'area-' + group.area.id"
+             appReveal data-testid="build-log-group">
+      <h2 [id]="'area-' + group.area.id" class="mb-5 text-xl font-semibold text-white">
+        {{ t(group.area.label) }}
+        <span class="ml-2 font-mono text-sm font-normal text-slate-400">{{ group.features.length }}</span>
+      </h2>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
+        @for (feature of group.features; track feature.slug) {
+          <article class="build-log-card" data-testid="build-log-card">
+            <img [src]="image(feature)"
+                 [attr.srcset]="image(feature, true) + ' 480w, ' + image(feature) + ' 960w'"
+                 sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) 50vw, 400px"
+                 [alt]="t(feature.title)" width="960" height="540" loading="lazy" decoding="async"
+                 class="build-log-image" />
+            <div class="flex flex-1 flex-col p-5">
+              <p class="build-log-month">{{ monthLabel(feature.month) }}</p>
+              <h3 class="mt-1 text-lg font-semibold leading-snug text-white">{{ t(feature.title) }}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">{{ t(feature.summary) }}</p>
+              <div class="build-log-tech">
+                <p class="build-log-tech-label">
+                  <i class="pi pi-code text-[0.7rem]" aria-hidden="true"></i>
+                  {{ lang() === 'es' ? 'Cómo está hecho' : 'How it’s built' }}
+                </p>
+                <p class="mt-1 text-sm leading-relaxed text-slate-200">{{ t(feature.tech) }}</p>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    <div class="build-log-cta">
+      <p class="text-lg font-semibold text-white">
+        {{ lang() === 'es' ? '¿Querés verlo funcionando?' : 'Want to see it running?' }}
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://eventloop.ar" target="_blank" rel="noopener noreferrer" class="portfolio-primary-button">
+          {{ lang() === 'es' ? 'Abrir eventloop.ar' : 'Open eventloop.ar' }}
+          <i class="pi pi-arrow-up-right text-xs" aria-hidden="true"></i>
+        </a>
+        <a [href]="homeLink() + '#projects'" class="portfolio-secondary-button">
+          {{ lang() === 'es' ? 'Volver al portfolio' : 'Back to portfolio' }}
+        </a>
+      </div>
+    </div>
+  </section>
+</main>

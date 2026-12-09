@@ -384,4 +384,5 @@ export const SITE_SPANISH_TRANSLATION_OVERRIDES: Readonly<
     "Diseño pensado para el celular",
   "Custom design · Reusable EventLoop template":
     "Diseño a medida · Plantilla reutilizable de EventLoop",
+  'See all 36 features I built': 'Ver las 36 funciones que construí',
 };

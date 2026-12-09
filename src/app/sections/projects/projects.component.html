@@ -152,6 +152,15 @@
                       class="pi pi-arrow-up-right text-xs"
                       aria-hidden="true"></i>
                   </a>
+                  @if (project.featured) {
+                    <a
+                      [href]="buildLogLink()"
+                      class="portfolio-secondary-button"
+                      data-testid="featured-project-build-log-link">
+                      {{ 'See all 36 features I built' | translate }}
+                      <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i>
+                    </a>
+                  }
                 </div>
               }
               @if (project.metrics?.length) {
