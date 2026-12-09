@@ -129,6 +129,40 @@
               <p class="mt-4 max-w-3xl text-base leading-7 text-slate-300">
                 {{ project.description | translate }}
               </p>
+              @if (project.website) {
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    [href]="project.website"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio-primary-button project-visit-button"
+                    [attr.data-testid]="
+                      project.featured
+                        ? 'featured-project-website-link'
+                        : 'project-website-link'
+                    ">
+                    {{
+                      (project.featured ? 'Explore EventLoop' : 'Visit site')
+                        | translate
+                    }}
+                    <span class="project-visit-host">{{
+                      hostname(project.website)
+                    }}</span>
+                    <i
+                      class="pi pi-arrow-up-right text-xs"
+                      aria-hidden="true"></i>
+                  </a>
+                  @if (project.featured) {
+                    <a
+                      [href]="buildLogLink()"
+                      class="portfolio-secondary-button"
+                      data-testid="featured-project-build-log-link">
+                      {{ 'See all 36 features I built' | translate }}
+                      <i class="pi pi-arrow-right text-xs" aria-hidden="true"></i>
+                    </a>
+                  }
+                </div>
+              }
               @if (project.metrics?.length) {
                 <dl
                   class="project-metrics reveal-stagger mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4"
@@ -205,26 +239,6 @@
               }
             </div>
             <div class="flex flex-wrap items-center gap-5">
-              @if (project.website) {
-                <a
-                  [href]="project.website"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="portfolio-inline-link"
-                  [attr.data-testid]="
-                    project.featured
-                      ? 'featured-project-website-link'
-                      : 'project-website-link'
-                  ">
-                  {{
-                    (project.featured ? 'Explore EventLoop' : 'Visit site')
-                      | translate
-                  }}
-                  <i
-                    class="pi pi-arrow-up-right text-xs"
-                    aria-hidden="true"></i>
-                </a>
-              }
               @if (project.producerSetupUrl) {
                 <a
                   [href]="project.producerSetupUrl"

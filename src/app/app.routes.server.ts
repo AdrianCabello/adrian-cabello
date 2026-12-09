@@ -26,6 +26,18 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
   },
   {
+    path: 'eventloop',
+    renderMode: RenderMode.Prerender,
+  },
+  {
+    path: 'en/eventloop',
+    renderMode: RenderMode.Prerender,
+  },
+  {
+    path: 'es/eventloop',
+    renderMode: RenderMode.Prerender,
+  },
+  {
     path: '**',
     renderMode: RenderMode.Client,
   },

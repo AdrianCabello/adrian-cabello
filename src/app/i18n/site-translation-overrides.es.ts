@@ -330,4 +330,59 @@ export const SITE_SPANISH_TRANSLATION_OVERRIDES: Readonly<
   'Projects delivered': 'Proyectos realizados',
   'AI experience': 'Experiencia con IA',
   '3 years': '3 años',
+  "Custom event site · Powered by EventLoop":
+    "Sitio de evento a medida · Hecho con EventLoop",
+  "A one-off event site I designed for La Posta, a full day of talks for content creators, running in production on EventLoop with its own editorial look.":
+    "Un sitio de evento a medida que diseñé para La Posta, un día entero de charlas para creadores de contenido, en producción sobre EventLoop y con una estética editorial propia.",
+  "Custom design on top of EventLoop: bold typography, the talk lineup, the day’s schedule and the venue, all driven by the event’s data.":
+    "Diseño a medida sobre EventLoop: tipografía fuerte, las charlas, la agenda del día y el lugar, todo armado con los datos del evento.",
+  "Speaker profiles and a closing panel managed from EventLoop, so the organizer updates the lineup without touching code.":
+    "Oradores y panel de cierre gestionados desde EventLoop, así la organización actualiza el lineup sin tocar código.",
+  "Sells in-person and online tickets; online tickets unlock the live stream inside EventLoop, plus 30 days of recordings.":
+    "Vende entradas presenciales y online; la entrada online habilita el streaming en vivo dentro de EventLoop y 30 días de grabaciones.",
+  "Custom design":
+    "Diseño a medida",
+  "Live streaming":
+    "Streaming en vivo",
+  "Event hero with ticket options":
+    "Portada del evento con las entradas",
+  "Format: in person, online and recordings":
+    "Formato: presencial, online y grabaciones",
+  "Talks and speakers":
+    "Charlas y oradores",
+  "Schedule and venue":
+    "Agenda y lugar",
+  "Custom design · Running in production on EventLoop":
+    "Diseño a medida · En producción sobre EventLoop",
+  "Custom producer site · Powered by EventLoop":
+    "Sitio de productora a medida · Hecho con EventLoop",
+  "A custom site for The Groove Society, a producer of sunset house experiences in Mar del Plata, built as a reusable EventLoop template driven by the producer’s theme.":
+    "Un sitio a medida para The Groove Society, productora de experiencias sunset house en Mar del Plata, armado como plantilla reutilizable de EventLoop que sale del tema de la productora.",
+  "Live radio built into the page: their media partner’s FM station plays straight from the site.":
+    "Radio en vivo integrada: la FM de su media partner se escucha desde el sitio.",
+  "Sponsor plans for brands, each with its own request button, plus the full press kit: concept, format, music, food and technical production.":
+    "Planes de sponsors para marcas, cada uno con su botón para pedirlo, y el presskit completo: concepto, formato, música, gastronomía y producción técnica.",
+  "Artists who played their dates, the next event with tickets and directions, designed mobile first.":
+    "Los artistas que pasaron por sus fechas y la próxima fecha con entradas y cómo llegar, pensado primero para el celular.",
+  "Nothing is hardcoded for them: the design comes from the theme settings, so any producer can use it with their own identity.":
+    "Nada está hardcodeado: el diseño sale de la configuración del tema, así que cualquier productora puede usarlo con su identidad.",
+  "Theming":
+    "Temas",
+  "Live radio":
+    "Radio en vivo",
+  "Sunset house hero and next event":
+    "Portada sunset house y próxima fecha",
+  "Live radio inside the site":
+    "Radio en vivo dentro del sitio",
+  "Concept and experience":
+    "Concepto y experiencia",
+  "Artists who played their dates":
+    "Artistas que pasaron por sus fechas",
+  "Sponsor plans for brands":
+    "Planes de sponsors para marcas",
+  "Mobile-first design":
+    "Diseño pensado para el celular",
+  "Custom design · Reusable EventLoop template":
+    "Diseño a medida · Plantilla reutilizable de EventLoop",
+  'See all 36 features I built': 'Ver las 36 funciones que construí',
 };
