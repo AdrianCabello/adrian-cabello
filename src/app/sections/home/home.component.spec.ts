@@ -36,19 +36,19 @@ describe('HomeComponent', () => {
     expect(element.textContent).toContain('Senior Full-Stack Engineer');
     expect(element.textContent).toContain('Angular 22');
     expect(element.textContent).toContain('Signals / RxJS');
-    expect(element.textContent).toContain('Ionic');
+    expect(element.textContent).toContain('Since 2023');
     expect(element.textContent).not.toContain('Go + Node');
     expect(element.textContent).not.toContain('Golang/Node');
   });
 
-  it('should present the Ionic, Angular migration and AI experience', () => {
+  it('should present the AI coding experience and EventLoop metrics', () => {
     const element: HTMLElement = fixture.nativeElement;
     const summary = element.querySelector(
       '[data-testid="home-ai-experience-summary"]'
     )?.textContent;
 
-    expect(summary).toContain('Coca-Cola and Unilever');
-    expect(summary).toContain('migrated a large enterprise Angular application');
+    expect(summary).toContain('coding with AI since early 2023');
+    expect(summary).toContain('almost 10,000 tickets sold');
   });
 
   it('should show the current Angular major without rewriting the historical migration', () => {
