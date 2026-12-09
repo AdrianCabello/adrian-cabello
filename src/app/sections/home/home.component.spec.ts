@@ -30,13 +30,17 @@ describe('HomeComponent', () => {
     ).toContain('9+ years of experience');
   });
 
-  it('should position Adrian as a senior Angular frontend developer', () => {
+  it('should position Adrian as a senior full-stack engineer', () => {
     const element: HTMLElement = fixture.nativeElement;
+    const stats = element.querySelector(
+      '[data-testid="home-proof-points"]'
+    )?.textContent;
 
     expect(element.textContent).toContain('Senior Full-Stack Engineer');
-    expect(element.textContent).toContain('Angular 22');
-    expect(element.textContent).toContain('Signals / RxJS');
-    expect(element.textContent).toContain('AI experience');
+    expect(stats).toContain('Project development experience');
+    expect(stats).toContain('Full stack');
+    expect(stats).toContain('Projects delivered');
+    expect(stats).toContain('AI experience');
     expect(element.textContent).not.toContain('Go + Node');
     expect(element.textContent).not.toContain('Golang/Node');
   });
@@ -51,10 +55,9 @@ describe('HomeComponent', () => {
     expect(summary).toContain('almost 10,000 tickets sold');
   });
 
-  it('should show the current Angular major without rewriting the historical migration', () => {
+  it('should not rewrite the historical Angular migration', () => {
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.textContent).toContain('Angular 22');
     expect(element.textContent).not.toContain('migrated to Angular 22');
   });
 });
