@@ -33,7 +33,7 @@ describe('HomeComponent', () => {
   it('should position Adrian as a senior Angular frontend developer', () => {
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.textContent).toContain('Senior Frontend Developer');
+    expect(element.textContent).toContain('Senior Full-Stack Engineer');
     expect(element.textContent).toContain('Angular 22');
     expect(element.textContent).toContain('Signals / RxJS');
     expect(element.textContent).toContain('Ionic');

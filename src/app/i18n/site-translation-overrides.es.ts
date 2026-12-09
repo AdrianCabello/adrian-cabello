@@ -238,4 +238,48 @@ export const SITE_SPANISH_TRANSLATION_OVERRIDES: Readonly<
     'Trabajo con producto, backend, diseño y QA durante todo el ciclo de entrega.',
   'Built Angular 22 and TypeScript workflows for POS, ticketing, inventory, product catalogs, and multi-location operations.':
     'Construí flujos con Angular 22 y TypeScript para punto de venta, ticketing, inventario, catálogos y operaciones en múltiples ubicaciones.',
+  "Senior Full-Stack Engineer":
+    "Desarrollador full-stack senior",
+  "Senior Full-Stack":
+    "Full-stack senior",
+  "Adrian Cabello, Senior Full-Stack Engineer":
+    "Adrian Cabello, desarrollador full-stack senior",
+  "AI-assisted development":
+    "Desarrollo asistido por IA",
+  "I'm Adrian Cabello, a full-stack engineer with":
+    "Soy Adrian Cabello, desarrollador full-stack con",
+  "building web and mobile products end to end, from Angular and React interfaces to NestJS, Spring Boot and Go services in production. I lead frontend architecture, modernize large Angular applications and own features from design to release.":
+    "creando productos web y mobile de punta a punta, desde interfaces en Angular y React hasta servicios en NestJS, Spring Boot y Go en producción. Lidero arquitectura frontend, modernizo grandes aplicaciones Angular y me hago cargo de cada funcionalidad desde el diseño hasta la entrega.",
+  "I've been coding with AI since early 2023, first with Cursor and now with Claude Code, MCP servers and agent workflows. Outside working hours I build EventLoop, an event platform used by producers in 5 cities: almost 10,000 tickets sold and about USD 90k in sales.":
+    "Programo con IA desde principios de 2023, primero con Cursor y hoy con Claude Code, servidores MCP y flujos con agentes. Fuera del horario laboral construyo EventLoop, una plataforma de eventos que usan productoras de 5 ciudades: casi 10.000 entradas vendidas y alrededor de USD 90k en ventas.",
+  "AI coding":
+    "Programo con IA",
+  "Since 2023":
+    "Desde 2023",
+  "Senior Full-Stack Developer":
+    "Desarrollador full-stack senior",
+  "Senior Full-Stack Developer / Frontend Lead":
+    "Desarrollador full-stack senior / Líder frontend",
+  "Built production Angular features for data-rich and AI-enabled workflows, worked with the backend team on Spring Boot endpoints, and led an AI-driven refactor of the application.":
+    "Desarrollé funcionalidades Angular en producción para flujos con muchos datos e inteligencia artificial, trabajé con el equipo de backend en endpoints de Spring Boot y lideré un refactor de la aplicación guiado por IA.",
+  "AI-driven refactor":
+    "Refactor guiado por IA",
+  "Led a refactor of the application using spec-driven development with AI.":
+    "Lideré el refactor de la aplicación con desarrollo guiado por especificaciones e IA.",
+  "Migrated legacy code to Signals and reusable components following SOLID principles.":
+    "Migré código legado a Signals y componentes reutilizables siguiendo principios SOLID.",
+  "Used spec-driven development with CLAUDE.md to guide the refactor with Claude Code.":
+    "Usé desarrollo guiado por especificaciones con CLAUDE.md para conducir el refactor con Claude Code.",
+  "Designed new UIs with Claude Design and wrote the unit test suite from scratch, plus Playwright end-to-end tests.":
+    "Diseñé nuevas interfaces con Claude Design y escribí desde cero los tests unitarios, además de tests end-to-end con Playwright.",
+  "Founded and lead an end-to-end platform for live events, connecting discovery, ticket sales, payments and access with the tools producers use to run venues, teams, inventory and commerce. I own product direction, UX, architecture and delivery across the public web, operations dashboard, backend and production releases. Built outside working hours, it is used by producers in 5 cities: almost 10,000 tickets sold, about USD 90k in sales and 80% of tickets checked in at the door.":
+    "Fundé y lidero una plataforma integral para eventos en vivo que conecta descubrimiento, venta de entradas, pagos y accesos con las herramientas que usan las productoras para gestionar espacios, equipos, inventario y comercio. Me ocupo de la dirección de producto, UX, arquitectura y entregas de la web pública, el panel operativo, el backend y los lanzamientos a producción. La construyo fuera del horario laboral y la usan productoras de 5 ciudades: casi 10.000 entradas vendidas, alrededor de USD 90k en ventas y 80% de las entradas escaneadas en puerta.",
+  "Integrated Mercado Pago split payments, similar to Stripe Connect, so ticket money goes straight to each producer's account, plus subscriptions, payment status synchronization and payment history.":
+    "Integré pagos divididos con Mercado Pago, similares a Stripe Connect, para que el dinero de las entradas llegue directo a la cuenta de cada productora, además de suscripciones, sincronización de estados de pago e historial.",
+  "Added per-sale electronic invoicing with ARCA, Argentina's tax agency.":
+    "Agregué facturación electrónica por cada venta con ARCA.",
+  "Built an MCP server that connects EventLoop to Claude, and a task board that AI agents read and update while working on the product.":
+    "Construí un servidor MCP que conecta EventLoop con Claude y un tablero de tareas que los agentes de IA leen y actualizan mientras trabajan en el producto.",
+  "Built NestJS backend services and REST endpoints alongside the Angular application.":
+    "Desarrollé servicios backend y endpoints REST en NestJS junto a la aplicación Angular.",
 };
