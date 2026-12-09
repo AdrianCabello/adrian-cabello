@@ -50,7 +50,8 @@ describe('ProjectsComponent', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
 
     expect(text).toContain('Adricted');
-    expect(text).toContain('Markama');
+    expect(text).toContain('La Posta');
+    expect(text).toContain('The Groove Society');
     expect(text).toContain('Custom domain · Content managed inside EventLoop');
   });
 
@@ -69,7 +70,7 @@ describe('ProjectsComponent', () => {
     expect(websiteLinks).toContain('https://leonelacabello.com/');
     expect(
       element.querySelectorAll('[data-testid="project-gallery"]').length
-    ).toBe(5);
+    ).toBe(6);
     element
       .querySelectorAll('[data-testid="project-gallery"]')
       .forEach(gallery => {
@@ -84,7 +85,7 @@ describe('ProjectsComponent', () => {
       '[data-testid="featured-project-card"], [data-testid="project-card"]'
     );
 
-    expect(cards.length).toBe(6);
+    expect(cards.length).toBe(7);
     cards.forEach(card => {
       const title = card.querySelector('h3');
       const gallery = card.querySelector(
