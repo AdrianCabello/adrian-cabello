@@ -99,6 +99,7 @@ export class ProjectsService {
       ],
       link: 'https://eventloop.ar',
       images: [
+        '../../../assets/images/eventloop-home.webp',
         '../../../assets/images/eventloop-access-control.webp',
         '../../../assets/images/eventloop-public-event.webp',
         '../../../assets/images/eventloop-event-dashboard.webp',
@@ -112,6 +113,7 @@ export class ProjectsService {
         '../../../assets/images/eventloop-producer-identity.webp',
       ],
       imageLabels: [
+        'EventLoop home: sell, run and close your event',
         'Access control landing',
         'Public event page and ticket selection',
         'Live event dashboard · Test event',

@@ -303,6 +303,8 @@ export const SITE_SPANISH_TRANSLATION_OVERRIDES: Readonly<
   'I own product, UX, architecture, backend and every production release.':
     'Soy responsable del producto, la UX, la arquitectura, el backend y cada lanzamiento a producción.',
   'EventLoop in 70 seconds': 'EventLoop en 70 segundos',
+  'EventLoop home: sell, run and close your event':
+    'Home de EventLoop: vendé, operá y cerrá tu evento',
   'Access control landing':
     'Landing de control de acceso',
   'Public event page and ticket selection':
