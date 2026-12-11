@@ -17,6 +17,7 @@ export const SITE_SPANISH_TRANSLATION_OVERRIDES: Readonly<
   '2—22': '2—22',
   'Ticket purchase flow': 'Compra de entradas',
   'Music and video sets': 'Música y video sets',
+  'Product walkthrough · 1 min': 'Recorrido del producto · 1 min',
   'Event photo archive': 'Fotos de eventos',
   'Official channels and booking': 'Canales oficiales y contratación',
   'Photos from producer events': 'Fotos de eventos de la productora',

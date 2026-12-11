@@ -21,7 +21,7 @@ export interface Project {
   platformNote?: string;
   producerSetupUrl?: string;
   metrics?: ProjectMetric[];
-  video?: ProjectVideo;
+  videos?: ProjectVideo[];
 }
 
 export interface ProjectMetric {
@@ -125,6 +125,13 @@ export class ProjectsService {
         'Z report at cash close',
         'Task board my AI agents work from',
         'Producer identity & public profile',
+      ],
+      videos: [
+        {
+          src: '../../../assets/videos/eventloop-walkthrough.mp4',
+          poster: '../../../assets/images/eventloop-video-poster.webp',
+          label: 'Product walkthrough · 1 min',
+        },
       ],
       clientName: 'EventLoop',
       website: 'https://eventloop.ar',
