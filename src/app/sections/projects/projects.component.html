@@ -203,16 +203,16 @@
             }
           </div>
 
-          @if (project.video) {
+          @for (video of project.videos ?? []; track video.src) {
             <div class="mt-6 border-t border-white/10 pt-6">
               <p
                 class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-cyan-200">
-                {{ project.video.label | translate }}
+                {{ video.label | translate }}
               </p>
               <video
                 class="project-video mt-4 aspect-video w-full rounded-[1.35rem] border border-white/10 bg-slate-950"
-                [src]="project.video.src"
-                [poster]="project.video.poster"
+                [src]="video.src"
+                [poster]="video.poster"
                 controls
                 playsinline
                 preload="none"
